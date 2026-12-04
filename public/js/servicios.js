@@ -10,12 +10,12 @@ export const obtenerOperadores = () => fetch('/api/operadores').then(leerFetch);
 
 export const calcular = (numero1, operador, numero2) => // calcula la cuenta 
   fetch('/api/calcular', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ numero1, operador, numero2 })
-  }).then(leerFetch);
+    method: 'POST', // hace un pedido de tipo POST al servidor
+    headers: { 'Content-Type': 'application/json' }, // aviso de datodss en formato JSON
+    body: JSON.stringify({ numero1, operador, numero2 }) // convierte los valores del cuerpo en JSON
+  }).then(leerFetch); // llega la respuesta que se la pasa a leerFetch para convertirla en JSON y devolver los datos
 
 // --- AXIOS (cargado en index.html) ---
-export const obtenerHistorial = async () => (await axios.get('/api/historial')).data.datos;
-export const eliminarOperacion = (id) => axios.delete(`/api/historial/${id}`);
-export const vaciarHistorial = () => axios.delete('/api/historial');
+export const obtenerHistorial = async () => (await axios.get('/api/historial')).data.datos; // pide al servidor el historial de operaciones y devuleve los datos del historial
+export const eliminarOperacion = (id) => axios.delete(`/api/historial/${id}`); // elimina una operación del historial, usando el id
+export const vaciarHistorial = () => axios.delete('/api/historial'); // vacía el historial de operaciones

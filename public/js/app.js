@@ -10,8 +10,8 @@ let operador = null;
 let nuevoNumero = false; // el próximo dígito reemplaza al visor
 let ocupado = false;     // esperando respuesta del servidor
 
-function pintar() {
-  $('visor').textContent = actual;
+function pintar() { // actualiza la pantalla y manca visualmente que operador se selecciono
+  $('visor').textContent = actual; 
   $('expresion').textContent = operador ? `${anterior} ${etiquetas[operador]}` : ' ';
   document.querySelectorAll('.operador').forEach((b) =>
     b.classList.toggle('activo', b.dataset.operador === operador && nuevoNumero));
