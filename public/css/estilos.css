@@ -1,0 +1,62 @@
+:root { --fondo:#10141f; --panel:#1a2032; --tecla:#262e45; --texto:#eef1f8; --suave:#99a3bd; --acento:#ffb347; --error:#ff7b7b; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { min-height:100vh; padding:32px 16px; background:radial-gradient(circle at top,#232c47,var(--fondo) 65%); color:var(--texto); font-family:system-ui,sans-serif; }
+header, footer { text-align:center; color:var(--suave); }
+header h1 { color:var(--texto); margin-bottom:6px; }
+footer { margin-top:24px; font-size:.85rem; }
+main { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:24px; margin-top:28px; }
+.calculadora, .historial { background:var(--panel); border-radius:24px; padding:20px; box-shadow:0 20px 50px #0007; width:100%; }
+.calculadora { max-width:380px; }
+.historial { max-width:320px; display:flex; flex-direction:column; max-height:600px; }
+.pantalla { background:#0b0e17; border-radius:16px; padding:16px; text-align:right; }
+.expresion { color:var(--suave); min-height:1.4em; overflow-wrap:anywhere; }
+.visor { display:block; font-size:2.6rem; font-weight:600; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.mensaje { color:var(--error); min-height:1.5em; margin:8px 4px; font-size:.9rem; }
+.teclado { display:grid; grid-template-columns:3fr 1fr; gap:10px; }
+.numeros { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.operadores { display:grid; grid-auto-rows:1fr; gap:10px; }
+button { border:0; border-radius:14px; background:var(--tecla); color:var(--texto); font:inherit; font-size:1.3rem; min-height:58px; cursor:pointer; transition:filter .15s, transform .08s; }
+button:hover { filter:brightness(1.25); }
+button:active { transform:scale(.95); }
+button:focus-visible { outline:3px solid var(--acento); outline-offset:2px; }
+.funcion { color:var(--acento); }
+.operador { background:#34406a; }
+.operador.activo, .igual { background:var(--acento); color:#1c1405; font-weight:700; }
+.cero { grid-column:span 2; }
+.historial-cabecera { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+h2 { font-size:1.1rem; }
+#total { background:var(--tecla); border-radius:99px; padding:2px 10px; font-size:.85rem; }
+.historial button { min-height:34px; font-size:.9rem; padding:0 12px; }
+#vacio { color:var(--suave); }
+#lista { list-style:none; overflow-y:auto; }
+#lista li { display:flex; justify-content:space-between; gap:8px; align-items:center; padding:10px 0; border-bottom:1px solid var(--tecla); }
+#lista .usar { background:none; text-align:left; flex:1; overflow-wrap:anywhere; }
+[hidden] { display:none !important; }
+
+/* ===== MODO CLARO ===== */
+#tema { margin-top:8px; min-height:34px; font-size:.9rem; padding:0 14px; }
+:root[data-tema="claro"] { --fondo:#e9edf5; --panel:#fff; --tecla:#e3e8f2; --texto:#1a2032; --suave:#56607a; --error:#b3261e; }
+:root[data-tema="claro"] body { background:var(--fondo); }
+:root[data-tema="claro"] .pantalla { background:#f2f4f9; }
+:root[data-tema="claro"] .operador:not(.activo) { background:#cfd8f2; }
+:root[data-tema="claro"] .funcion { color:#8a5200; }
+
+/* ===== PANTALLA COMPLETA ===== */
+body { height:100vh; height:100dvh; min-height:560px; padding:12px; display:flex; flex-direction:column; }
+main { flex:1; min-height:0; margin-top:12px; flex-wrap:nowrap; }
+.calculadora { flex:1; max-width:none; min-height:0; display:flex; flex-direction:column; }
+.historial { flex:1; max-width:none; max-height:none; min-height:0; }
+.teclado { flex:1; min-height:0; }
+.numeros { grid-auto-rows:1fr; }
+.teclado button { min-height:0; }
+footer { margin-top:8px; }
+@media (max-width:700px) {
+  body { height:auto; min-height:100vh; }
+  main { flex-direction:column; }
+  .calculadora { flex:none; min-height:70vh; }
+  .historial { flex:none; max-height:320px; }
+}
+
+/* ===== TÍTULO DESTACADO ===== */
+header h1 { font-size:clamp(2rem,5vw,3.2rem); font-weight:800; line-height:1.15; text-transform:uppercase; letter-spacing:.05em; color:#ffb347; text-shadow:0 0 18px #ffb34788, 0 3px 0 #7a4a08; }
+:root[data-tema="claro"] header h1 { color:#8a5200; text-shadow:0 3px 0 #ffb347; }
